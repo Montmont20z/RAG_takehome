@@ -7,22 +7,22 @@
         "chunk_id": "doc_0_chunk_0",
         "doc_id": "doc_0",
         "path": "docs/authentication.md",
-        "text": "# Authentication\n\nThe PulseStack API supports two authentication methods for pro",
-        "score": 11.690860961032943
+        "text": "# Authentication\n\nThe PulseStack API supports two authentication methods for programmatic access: API Keys and OAuth 2.0 Client Credentials.\n\n## API Keys\n- API keys are scoped to a single workspace and can be generated in the Developer Dashboard.\n- Live keys use the prefix `ps_live_` and sandbox keys use the prefix `ps_test_`.\n- Pass your API key in the `Authorization` header using the Bearer scheme: `Authorization: Bearer ps_live_your_key`.\n- API keys do not expire automatically, but administrators can rotate or revoke them immediately from the dashboard.\n\n## OAuth 2.0 Client Credentials\n- Multi-tenant integrations should use the OAuth 2.0 Client Credentials flow via `POST /v1/oauth/token`.\n- Exchange your `client_id` and `client_secret` for a short-lived JWT access token.\n- OAuth access tokens expire after 3600 seconds (1 hour) and must be refreshed by requesting a new token.",
+        "score": 3.4029519850578818
       },
       {
         "chunk_id": "doc_1_chunk_0",
         "doc_id": "doc_1",
         "path": "docs/document.md",
-        "text": "Developer Platform Documentation\n\n1. Authentication\n\nThe API supports OAuth 2.0 ",
-        "score": 6.190338316716444
+        "text": "Developer Platform Documentation\n\n1. Authentication\n\nThe API supports OAuth 2.0 and API keys.\nAPI keys can be generated from the developer dashboard.\nOAuth tokens expire after 3600 seconds.\n\n2. Pricing\n\nThe platform offers three plans:\nFree, Pro, and Enterprise.\nThe Free plan supports 1,000 API requests per day.\n\n3. Rate Limits\n\nThe standard rate limit is 100 requests per minute.\nRequests exceeding the rate limit return HTTP 429.",
+        "score": 1.889449002168817
       },
       {
-        "chunk_id": "doc_5_chunk_6",
+        "chunk_id": "doc_5_chunk_0",
         "doc_id": "doc_5",
         "path": "docs/webhook.md",
-        "text": "ad whose computed HMAC signature does not match the header value.\n\n## Retries an",
-        "score": 4.850355411612542
+        "text": "# Webhooks and Delivery Logs\n\nPulseStack sends real-time event notifications to registered HTTPS endpoints using HTTP POST requests.\n\n## Signature Verification\n- Every webhook request includes an `X-PulseStack-Signature` header containing an HMAC-SHA256 hex digest of the raw request payload signed with your endpoint signing secret.\n- Reject any webhook payload whose computed HMAC signature does not match the header value.\n\n## Retries and Delivery Log Retention\n- If your endpoint responds with a non-2xx status code or times out after 10 seconds, PulseStack retries delivery with exponential backoff up to 5 attempts over 24 hours.\n- Webhook delivery logs, including request payloads, response status codes, and latency metrics, are retained for 30 days on Free and Pro plans, and for 90 days on Enterprise plans.",
+        "score": 1.6056724758878413
       }
     ]
   },
@@ -31,25 +31,25 @@
     "question": "How long are webhook delivery logs retained?",
     "retrieved_chunks": [
       {
-        "chunk_id": "doc_3_chunk_4",
-        "doc_id": "doc_3",
-        "path": "docs/privacy.txt",
-        "text": "fault before automatic purge.\n- Administrative audit logs are retained for 365 d",
-        "score": 8.131318675407563
-      },
-      {
-        "chunk_id": "doc_5_chunk_10",
-        "doc_id": "doc_5",
-        "path": "docs/webhook.md",
-        "text": "off up to 5 attempts over 24 hours.\n- Webhook delivery logs, including request p",
-        "score": 8.039857705947675
-      },
-      {
         "chunk_id": "doc_5_chunk_0",
         "doc_id": "doc_5",
         "path": "docs/webhook.md",
-        "text": "# Webhooks and Delivery Logs\n\nPulseStack sends real-time event notifications to ",
-        "score": 6.31579213991228
+        "text": "# Webhooks and Delivery Logs\n\nPulseStack sends real-time event notifications to registered HTTPS endpoints using HTTP POST requests.\n\n## Signature Verification\n- Every webhook request includes an `X-PulseStack-Signature` header containing an HMAC-SHA256 hex digest of the raw request payload signed with your endpoint signing secret.\n- Reject any webhook payload whose computed HMAC signature does not match the header value.\n\n## Retries and Delivery Log Retention\n- If your endpoint responds with a non-2xx status code or times out after 10 seconds, PulseStack retries delivery with exponential backoff up to 5 attempts over 24 hours.\n- Webhook delivery logs, including request payloads, response status codes, and latency metrics, are retained for 30 days on Free and Pro plans, and for 90 days on Enterprise plans.",
+        "score": 7.338895235978263
+      },
+      {
+        "chunk_id": "doc_3_chunk_0",
+        "doc_id": "doc_3",
+        "path": "docs/privacy.txt",
+        "text": "# Data Retention and Privacy\n\nPulseStack enforces strict data lifecycle rules and supports on-demand customer data erasure for GDPR and CCPA compliance.\n\n## Standard Retention Windows\n- Ingested event payloads are retained for 90 days by default before automatic purge.\n- Administrative audit logs are retained for 365 days.\n\n## On-Demand Customer Data Deletion\n- Yes, you can delete customer data immediately on request via the dashboard or by calling `DELETE /v1/customers/{customer_id}`.\n- Primary database records and search indexes for that customer are purged immediately within 60 seconds of the API request.\n- Encrypted point-in-time disaster recovery backups are immutable and age out automatically within 14 days.",
+        "score": 3.404800463730255
+      },
+      {
+        "chunk_id": "doc_2_chunk_0",
+        "doc_id": "doc_2",
+        "path": "docs/pricing_and_plans.md",
+        "text": "# Pricing and Plans\n\nPulseStack offers three subscription tiers designed for individual developers, early-stage startups, and large enterprises.\n\n## Free Plan (Starter)\n- There is a permanent Free plan available for individual developers and early-stage startups at $0 per month.\n- The Free plan includes up to 10,000 API requests per month, 3 webhook endpoints, and 2 team member seats.\n- Eligible seed-stage startups under 2 years old can also apply for $1,000 in annual platform credits toward Pro usage.\n\n## Pro Plan\n- The Pro plan costs $49 per month and includes 250,000 API requests per month, 25 webhook endpoints, and 10 team seats.\n- Additional API requests beyond the monthly quota are billed at $0.50 per 10,000 requests.\n\n## Enterprise Plan\n- Custom annual contracts with dedicated infrastructure, 99.99% uptime SLA, SAML SSO, and custom retention policies.",
+        "score": 1.7954700102467287
       }
     ]
   },
@@ -58,25 +58,25 @@
     "question": "Is there a free plan for startups?",
     "retrieved_chunks": [
       {
-        "chunk_id": "doc_2_chunk_2",
+        "chunk_id": "doc_2_chunk_0",
         "doc_id": "doc_2",
         "path": "docs/pricing_and_plans.md",
-        "text": ", and large enterprises.\n\n## Free Plan (Starter)\n- There is a permanent Free pla",
-        "score": 15.243248251381633
+        "text": "# Pricing and Plans\n\nPulseStack offers three subscription tiers designed for individual developers, early-stage startups, and large enterprises.\n\n## Free Plan (Starter)\n- There is a permanent Free plan available for individual developers and early-stage startups at $0 per month.\n- The Free plan includes up to 10,000 API requests per month, 3 webhook endpoints, and 2 team member seats.\n- Eligible seed-stage startups under 2 years old can also apply for $1,000 in annual platform credits toward Pro usage.\n\n## Pro Plan\n- The Pro plan costs $49 per month and includes 250,000 API requests per month, 25 webhook endpoints, and 10 team seats.\n- Additional API requests beyond the monthly quota are billed at $0.50 per 10,000 requests.\n\n## Enterprise Plan\n- Custom annual contracts with dedicated infrastructure, 99.99% uptime SLA, SAML SSO, and custom retention policies.",
+        "score": 7.668470584318553
       },
       {
-        "chunk_id": "doc_2_chunk_3",
-        "doc_id": "doc_2",
-        "path": "docs/pricing_and_plans.md",
-        "text": "a permanent Free plan available for individual developers and early-stage startu",
-        "score": 8.205552200055104
+        "chunk_id": "doc_1_chunk_0",
+        "doc_id": "doc_1",
+        "path": "docs/document.md",
+        "text": "Developer Platform Documentation\n\n1. Authentication\n\nThe API supports OAuth 2.0 and API keys.\nAPI keys can be generated from the developer dashboard.\nOAuth tokens expire after 3600 seconds.\n\n2. Pricing\n\nThe platform offers three plans:\nFree, Pro, and Enterprise.\nThe Free plan supports 1,000 API requests per day.\n\n3. Rate Limits\n\nThe standard rate limit is 100 requests per minute.\nRequests exceeding the rate limit return HTTP 429.",
+        "score": 2.822811558773883
       },
       {
-        "chunk_id": "doc_2_chunk_4",
-        "doc_id": "doc_2",
-        "path": "docs/pricing_and_plans.md",
-        "text": "d early-stage startups at $0 per month.\n- The Free plan includes up to 10,000 AP",
-        "score": 6.525530966221123
+        "chunk_id": "doc_4_chunk_0",
+        "doc_id": "doc_4",
+        "path": "docs/rate_limits.txt",
+        "text": "# API Rate Limits\n\nTo protect platform stability, PulseStack enforces per-minute request rate limits per API key across all REST endpoints.\n\n## Limits by Plan\n- Free plan: 60 requests per minute.\n- Pro plan: 600 requests per minute.\n- Enterprise plan: 3,000 requests per minute.\n\n## Exceeding the Rate Limit\n- Every API response includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers.\n- If you exceed the rate limit, the API rejects the request with HTTP status code `429 Too Many Requests` and returns a `Retry-After` header specifying how many seconds to wait before retrying.\n- Sustained traffic exceeding twice the allowed rate limit for more than 10 consecutive minutes triggers an automatic 15-minute cooldown block on the offending key.",
+        "score": 2.361291531003941
       }
     ]
   },
@@ -85,25 +85,25 @@
     "question": "What happens if I exceed the rate limit?",
     "retrieved_chunks": [
       {
-        "chunk_id": "doc_4_chunk_7",
+        "chunk_id": "doc_4_chunk_0",
         "doc_id": "doc_4",
         "path": "docs/rate_limits.txt",
-        "text": "f you exceed the rate limit, the API rejects the request with HTTP status code `",
-        "score": 9.013465158225637
+        "text": "# API Rate Limits\n\nTo protect platform stability, PulseStack enforces per-minute request rate limits per API key across all REST endpoints.\n\n## Limits by Plan\n- Free plan: 60 requests per minute.\n- Pro plan: 600 requests per minute.\n- Enterprise plan: 3,000 requests per minute.\n\n## Exceeding the Rate Limit\n- Every API response includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers.\n- If you exceed the rate limit, the API rejects the request with HTTP status code `429 Too Many Requests` and returns a `Retry-After` header specifying how many seconds to wait before retrying.\n- Sustained traffic exceeding twice the allowed rate limit for more than 10 consecutive minutes triggers an automatic 15-minute cooldown block on the offending key.",
+        "score": 6.5109787158160515
       },
       {
-        "chunk_id": "doc_4_chunk_6",
-        "doc_id": "doc_4",
-        "path": "docs/rate_limits.txt",
-        "text": "X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers.\n- If you exceed the rat",
-        "score": 7.738817009265768
-      },
-      {
-        "chunk_id": "doc_1_chunk_5",
+        "chunk_id": "doc_1_chunk_0",
         "doc_id": "doc_1",
         "path": "docs/document.md",
-        "text": "ests per day.\n\n3. Rate Limits\n\nThe standard rate limit is 100 requests per minut",
-        "score": 6.189398850653176
+        "text": "Developer Platform Documentation\n\n1. Authentication\n\nThe API supports OAuth 2.0 and API keys.\nAPI keys can be generated from the developer dashboard.\nOAuth tokens expire after 3600 seconds.\n\n2. Pricing\n\nThe platform offers three plans:\nFree, Pro, and Enterprise.\nThe Free plan supports 1,000 API requests per day.\n\n3. Rate Limits\n\nThe standard rate limit is 100 requests per minute.\nRequests exceeding the rate limit return HTTP 429.",
+        "score": 3.750256808439446
+      },
+      {
+        "chunk_id": "doc_5_chunk_0",
+        "doc_id": "doc_5",
+        "path": "docs/webhook.md",
+        "text": "# Webhooks and Delivery Logs\n\nPulseStack sends real-time event notifications to registered HTTPS endpoints using HTTP POST requests.\n\n## Signature Verification\n- Every webhook request includes an `X-PulseStack-Signature` header containing an HMAC-SHA256 hex digest of the raw request payload signed with your endpoint signing secret.\n- Reject any webhook payload whose computed HMAC signature does not match the header value.\n\n## Retries and Delivery Log Retention\n- If your endpoint responds with a non-2xx status code or times out after 10 seconds, PulseStack retries delivery with exponential backoff up to 5 attempts over 24 hours.\n- Webhook delivery logs, including request payloads, response status codes, and latency metrics, are retained for 30 days on Free and Pro plans, and for 90 days on Enterprise plans.",
+        "score": 1.1076888370768616
       }
     ]
   },
@@ -112,25 +112,25 @@
     "question": "Can I delete customer data immediately on request?",
     "retrieved_chunks": [
       {
-        "chunk_id": "doc_3_chunk_6",
+        "chunk_id": "doc_3_chunk_0",
         "doc_id": "doc_3",
         "path": "docs/privacy.txt",
-        "text": "n\n- Yes, you can delete customer data immediately on request via the dashboard o",
-        "score": 17.915030257104902
+        "text": "# Data Retention and Privacy\n\nPulseStack enforces strict data lifecycle rules and supports on-demand customer data erasure for GDPR and CCPA compliance.\n\n## Standard Retention Windows\n- Ingested event payloads are retained for 90 days by default before automatic purge.\n- Administrative audit logs are retained for 365 days.\n\n## On-Demand Customer Data Deletion\n- Yes, you can delete customer data immediately on request via the dashboard or by calling `DELETE /v1/customers/{customer_id}`.\n- Primary database records and search indexes for that customer are purged immediately within 60 seconds of the API request.\n- Encrypted point-in-time disaster recovery backups are immutable and age out automatically within 14 days.",
+        "score": 12.457745988719669
       },
       {
-        "chunk_id": "doc_3_chunk_5",
-        "doc_id": "doc_3",
-        "path": "docs/privacy.txt",
-        "text": "e retained for 365 days.\n\n## On-Demand Customer Data Deletion\n- Yes, you can del",
-        "score": 9.6758718627174
+        "chunk_id": "doc_5_chunk_0",
+        "doc_id": "doc_5",
+        "path": "docs/webhook.md",
+        "text": "# Webhooks and Delivery Logs\n\nPulseStack sends real-time event notifications to registered HTTPS endpoints using HTTP POST requests.\n\n## Signature Verification\n- Every webhook request includes an `X-PulseStack-Signature` header containing an HMAC-SHA256 hex digest of the raw request payload signed with your endpoint signing secret.\n- Reject any webhook payload whose computed HMAC signature does not match the header value.\n\n## Retries and Delivery Log Retention\n- If your endpoint responds with a non-2xx status code or times out after 10 seconds, PulseStack retries delivery with exponential backoff up to 5 attempts over 24 hours.\n- Webhook delivery logs, including request payloads, response status codes, and latency metrics, are retained for 30 days on Free and Pro plans, and for 90 days on Enterprise plans.",
+        "score": 2.1112287834016104
       },
       {
-        "chunk_id": "doc_3_chunk_9",
-        "doc_id": "doc_3",
-        "path": "docs/privacy.txt",
-        "text": " that customer are purged immediately within 60 seconds of the API request.\n- En",
-        "score": 7.581469469963846
+        "chunk_id": "doc_4_chunk_0",
+        "doc_id": "doc_4",
+        "path": "docs/rate_limits.txt",
+        "text": "# API Rate Limits\n\nTo protect platform stability, PulseStack enforces per-minute request rate limits per API key across all REST endpoints.\n\n## Limits by Plan\n- Free plan: 60 requests per minute.\n- Pro plan: 600 requests per minute.\n- Enterprise plan: 3,000 requests per minute.\n\n## Exceeding the Rate Limit\n- Every API response includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers.\n- If you exceed the rate limit, the API rejects the request with HTTP status code `429 Too Many Requests` and returns a `Retry-After` header specifying how many seconds to wait before retrying.\n- Sustained traffic exceeding twice the allowed rate limit for more than 10 consecutive minutes triggers an automatic 15-minute cooldown block on the offending key.",
+        "score": 1.6637325631124766
       }
     ]
   },
@@ -139,25 +139,25 @@
     "question": "Does the platform support GraphQL subscriptions?",
     "retrieved_chunks": [
       {
-        "chunk_id": "doc_5_chunk_6",
+        "chunk_id": "doc_5_chunk_0",
         "doc_id": "doc_5",
         "path": "docs/webhook.md",
-        "text": "ad whose computed HMAC signature does not match the header value.\n\n## Retries an",
-        "score": 4.850355411612542
+        "text": "# Webhooks and Delivery Logs\n\nPulseStack sends real-time event notifications to registered HTTPS endpoints using HTTP POST requests.\n\n## Signature Verification\n- Every webhook request includes an `X-PulseStack-Signature` header containing an HMAC-SHA256 hex digest of the raw request payload signed with your endpoint signing secret.\n- Reject any webhook payload whose computed HMAC signature does not match the header value.\n\n## Retries and Delivery Log Retention\n- If your endpoint responds with a non-2xx status code or times out after 10 seconds, PulseStack retries delivery with exponential backoff up to 5 attempts over 24 hours.\n- Webhook delivery logs, including request payloads, response status codes, and latency metrics, are retained for 30 days on Free and Pro plans, and for 90 days on Enterprise plans.",
+        "score": 1.6056724758878413
       },
       {
         "chunk_id": "doc_1_chunk_0",
         "doc_id": "doc_1",
         "path": "docs/document.md",
-        "text": "Developer Platform Documentation\n\n1. Authentication\n\nThe API supports OAuth 2.0 ",
-        "score": 4.045781023651785
+        "text": "Developer Platform Documentation\n\n1. Authentication\n\nThe API supports OAuth 2.0 and API keys.\nAPI keys can be generated from the developer dashboard.\nOAuth tokens expire after 3600 seconds.\n\n2. Pricing\n\nThe platform offers three plans:\nFree, Pro, and Enterprise.\nThe Free plan supports 1,000 API requests per day.\n\n3. Rate Limits\n\nThe standard rate limit is 100 requests per minute.\nRequests exceeding the rate limit return HTTP 429.",
+        "score": 1.2932200347830816
       },
       {
-        "chunk_id": "doc_1_chunk_3",
-        "doc_id": "doc_1",
-        "path": "docs/document.md",
-        "text": " seconds.\n\n2. Pricing\n\nThe platform offers three plans:\nFree, Pro, and Enterpris",
-        "score": 3.898934952005311
+        "chunk_id": "doc_4_chunk_0",
+        "doc_id": "doc_4",
+        "path": "docs/rate_limits.txt",
+        "text": "# API Rate Limits\n\nTo protect platform stability, PulseStack enforces per-minute request rate limits per API key across all REST endpoints.\n\n## Limits by Plan\n- Free plan: 60 requests per minute.\n- Pro plan: 600 requests per minute.\n- Enterprise plan: 3,000 requests per minute.\n\n## Exceeding the Rate Limit\n- Every API response includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers.\n- If you exceed the rate limit, the API rejects the request with HTTP status code `429 Too Many Requests` and returns a `Retry-After` header specifying how many seconds to wait before retrying.\n- Sustained traffic exceeding twice the allowed rate limit for more than 10 consecutive minutes triggers an automatic 15-minute cooldown block on the offending key.",
+        "score": 0.8309720063641952
       }
     ]
   }

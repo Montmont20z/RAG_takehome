@@ -16,12 +16,8 @@
   },
   {
     "id": 4,
-    "passed": false,
-    "issues": [
-      "Citation chunk_id 'url_1_chunk_5 ]' not found in retrieved chunks",
-      "Citation chunk_id 'chunk_id_list' not found in retrieved chunks",
-      "Answer contains terms not present in cited chunks: {'http', 'and', 'code', 'rate', 'exceed', 'rejects', 'x', 'limit', 'ratelimit', 'you', 'remaining', 'with', 'status', 'if', 'request', 'reset', 'the', 'headers', 'api'}"
-    ]
+    "passed": true,
+    "issues": []
   },
   {
     "id": 5,

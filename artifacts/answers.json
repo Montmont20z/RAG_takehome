@@ -2,44 +2,46 @@
   {
     "id": 1,
     "question": "What authentication methods does the API support?",
-    "answer": "OAuth 2.0",
+    "answer": "The PulseStack API supports two authentication methods for programmatic access: API Keys and OAuth 2.0 Client Credentials.",
     "supported": true,
     "citations": [
-      "doc_0_chunk_0",
-      "doc_1_chunk_0"
+      "doc_0_chunk_0"
     ]
   },
   {
     "id": 2,
     "question": "How long are webhook delivery logs retained?",
-    "answer": "The knowledge base does not provide enough information to answer this.",
-    "supported": false,
-    "citations": []
+    "answer": "Webhook delivery logs, including request payloads, response status codes, and latency metrics, are retained for 30 days on Free and Pro plans, and for 90 days on Enterprise plans.",
+    "supported": true,
+    "citations": [
+      "doc_5_chunk_0"
+    ]
   },
   {
     "id": 3,
     "question": "Is there a free plan for startups?",
-    "answer": "The knowledge base does not provide enough information to answer this.",
-    "supported": false,
-    "citations": []
+    "answer": "There is a permanent Free plan available for individual developers and early-stage startups at $0 per month. The Free plan includes up to 10,000 API requests per month, 3 webhook endpoints, and 2 team member seats. Eligible seed-stage startups under 2 years old can also apply for $1,000 in annual platform credits toward Pro usage.",
+    "supported": true,
+    "citations": [
+      "doc_2_chunk_0"
+    ]
   },
   {
     "id": 4,
     "question": "What happens if I exceed the rate limit?",
-    "answer": "If you exceed the rate limit, the API rejects the request with HTTP status code and `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers.",
+    "answer": "If you exceed the rate limit, the API rejects the request with HTTP status code 429 Too Many Requests and returns a Retry-After header specifying how many seconds to wait before retrying. Sustained traffic exceeding twice the allowed rate limit for more than 10 consecutive minutes triggers an automatic 15-minute cooldown block on the offending key.",
     "supported": true,
     "citations": [
-      "url_1_chunk_5 ]",
-      "chunk_id_list"
+      "doc_4_chunk_0"
     ]
   },
   {
     "id": 5,
     "question": "Can I delete customer data immediately on request?",
-    "answer": "Yes, you can delete customer data immediately on request via the dashboard o",
+    "answer": "Yes, you can delete customer data immediately on request via the dashboard or by calling `DELETE /v1/customers/{customer_id}`. Primary database records and search indexes for that customer are purged immediately within 60 seconds of the API request.",
     "supported": true,
     "citations": [
-      "doc_3_chunk_6"
+      "doc_3_chunk_0"
     ]
   },
   {

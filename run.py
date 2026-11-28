@@ -373,6 +373,18 @@ Instructions:
     answer["id"] = question["id"]
     answer["question"] = question["question"]
 
+    # Clean up citations: strip [CHUNK ID: ...] wrappers and other formatting
+    if "citations" in answer and isinstance(answer["citations"], list):
+        cleaned_citations = []
+        for citation in answer["citations"]:
+            # Strip [CHUNK ID: ...] wrapper
+            cleaned = re.sub(r"^\[CHUNK ID:\s*(.*?)\]\s*$", r"\1", str(citation))
+            # Also strip any remaining quotes or whitespace
+            cleaned = cleaned.strip().strip('"').strip()
+            if cleaned:
+                cleaned_citations.append(cleaned)
+        answer["citations"] = cleaned_citations
+
     # Enforce fallback message for unsupported answers
     if not answer.get("supported", True):
         answer["answer"] = "The knowledge base does not provide enough information to answer this."
