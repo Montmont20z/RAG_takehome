@@ -20,12 +20,9 @@
   },
   {
     "question": "How long are webhook delivery logs retained?",
-    "answer": "supported=true",
-    "supported": true,
-    "citations": [
-      "doc_5_chunk_0",
-      "doc_5_chunk_10"
-    ],
+    "answer": "The knowledge base does not provide enough information to answer this.",
+    "supported": false,
+    "citations": [],
     "retrieved_chunk_ids": [
       "doc_3_chunk_4",
       "doc_5_chunk_10",
@@ -39,12 +36,9 @@
   },
   {
     "question": "Is there a free plan for startups?",
-    "answer": "true",
-    "supported": true,
-    "citations": [
-      "doc_2_chunk_2",
-      "doc_2_chunk_3"
-    ],
+    "answer": "The knowledge base does not provide enough information to answer this.",
+    "supported": false,
+    "citations": [],
     "retrieved_chunk_ids": [
       "doc_2_chunk_2",
       "doc_2_chunk_3",
@@ -58,37 +52,48 @@
   },
   {
     "question": "What happens if I exceed the rate limit?",
-    "answer": "supported",
+    "answer": "If you exceed the rate limit, the API rejects the request with HTTP status code and `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers.",
     "supported": true,
     "citations": [
-      "doc_4_chunk_7",
-      "doc_4_chunk_6"
+      "url_1_chunk_5 ]",
+      "chunk_id_list"
     ],
     "retrieved_chunk_ids": [
       "doc_4_chunk_7",
       "doc_4_chunk_6",
       "doc_1_chunk_5"
     ],
-    "validation": {}
+    "validation": {
+      "id": 4,
+      "passed": false,
+      "issues": [
+        "Citation chunk_id 'url_1_chunk_5 ]' not found in retrieved chunks",
+        "Citation chunk_id 'chunk_id_list' not found in retrieved chunks",
+        "Answer contains terms not present in cited chunks: {'http', 'and', 'code', 'rate', 'exceed', 'rejects', 'x', 'limit', 'ratelimit', 'you', 'remaining', 'with', 'status', 'if', 'request', 'reset', 'the', 'headers', 'api'}"
+      ]
+    }
   },
   {
     "question": "Can I delete customer data immediately on request?",
-    "answer": "supported=true",
+    "answer": "Yes, you can delete customer data immediately on request via the dashboard o",
     "supported": true,
     "citations": [
-      "doc_3_chunk_6",
-      "doc_3_chunk_9"
+      "doc_3_chunk_6"
     ],
     "retrieved_chunk_ids": [
       "doc_3_chunk_6",
       "doc_3_chunk_5",
       "doc_3_chunk_9"
     ],
-    "validation": {}
+    "validation": {
+      "id": 5,
+      "passed": true,
+      "issues": []
+    }
   },
   {
     "question": "Does the platform support GraphQL subscriptions?",
-    "answer": "false",
+    "answer": "The knowledge base does not provide enough information to answer this.",
     "supported": false,
     "citations": [],
     "retrieved_chunk_ids": [
@@ -96,6 +101,10 @@
       "doc_1_chunk_0",
       "doc_1_chunk_3"
     ],
-    "validation": {}
+    "validation": {
+      "id": 6,
+      "passed": true,
+      "issues": []
+    }
   }
 ]

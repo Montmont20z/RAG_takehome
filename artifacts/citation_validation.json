@@ -1,47 +1,32 @@
 [
   {
     "id": 1,
-    "passed": false,
-    "issues": [
-      "Citation chunk_id 'doc_0_chunk_0' not found in retrieved chunks",
-      "Citation chunk_id 'doc_1_chunk_0' not found in retrieved chunks"
-    ]
+    "passed": true,
+    "issues": []
   },
   {
     "id": 2,
-    "passed": false,
-    "issues": [
-      "Citation chunk_id 'doc_5_chunk_0' not found in retrieved chunks",
-      "Citation chunk_id 'doc_5_chunk_10' not found in retrieved chunks",
-      "Answer contains terms not present in cited chunks: {'true', 'supported'}"
-    ]
+    "passed": true,
+    "issues": []
   },
   {
     "id": 3,
-    "passed": false,
-    "issues": [
-      "Citation chunk_id 'doc_2_chunk_2' not found in retrieved chunks",
-      "Citation chunk_id 'doc_2_chunk_3' not found in retrieved chunks",
-      "Answer contains terms not present in cited chunks: {'true'}"
-    ]
+    "passed": true,
+    "issues": []
   },
   {
     "id": 4,
     "passed": false,
     "issues": [
-      "Citation chunk_id 'doc_4_chunk_7' not found in retrieved chunks",
-      "Citation chunk_id 'doc_4_chunk_6' not found in retrieved chunks",
-      "Answer contains terms not present in cited chunks: {'supported'}"
+      "Citation chunk_id 'url_1_chunk_5 ]' not found in retrieved chunks",
+      "Citation chunk_id 'chunk_id_list' not found in retrieved chunks",
+      "Answer contains terms not present in cited chunks: {'http', 'and', 'code', 'rate', 'exceed', 'rejects', 'x', 'limit', 'ratelimit', 'you', 'remaining', 'with', 'status', 'if', 'request', 'reset', 'the', 'headers', 'api'}"
     ]
   },
   {
     "id": 5,
-    "passed": false,
-    "issues": [
-      "Citation chunk_id 'doc_3_chunk_6' not found in retrieved chunks",
-      "Citation chunk_id 'doc_3_chunk_9' not found in retrieved chunks",
-      "Answer contains terms not present in cited chunks: {'true', 'supported'}"
-    ]
+    "passed": true,
+    "issues": []
   },
   {
     "id": 6,

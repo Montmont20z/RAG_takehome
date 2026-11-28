@@ -17,6 +17,9 @@ ANSWER_SCHEMA: dict = {
         "id": {
             "type": "integer"
         },
+        "question": {
+            "type": "string"
+        },
         "answer": {
             "type": "string"
         },
@@ -32,12 +35,18 @@ ANSWER_SCHEMA: dict = {
     },
     "required": [
         "id",
+        "question",
         "answer",
         "supported",
         "citations"
     ],
     "additionalProperties": False
 }
+
+class ChunkEntry(TypedDict):
+    chunk_id: str
+    tf: int
+
 
 def log_llm_call(stage: str, question_id: int, prompt: str, input_artifacts: list, output_artifact: str):
     """Log LLM calls to artifacts/llm_calls.jsonl"""
@@ -60,25 +69,6 @@ def log_llm_call(stage: str, question_id: int, prompt: str, input_artifacts: lis
     
     with open(output_path, "a", encoding="utf-8") as file:
         file.write(json.dumps(call_record) + "\n")
-
-test_chunks = [
-    {
-        "chunk_id": "chunk_001",
-        "text": "Python Python supports OOP"
-    },
-    {
-        "chunk_id": "chunk_002",
-        "text": "Java supports OOP"
-    },
-    {
-        "chunk_id": "chunk_003",
-        "text": "Python supports machine learning"
-    }
-]
-
-class ChunkEntry(TypedDict):
-    chunk_id: str
-    tf: int
 
 def load_documents(path: str) -> list[dict]:
     folder = Path(path.rstrip("*"))
@@ -288,7 +278,7 @@ def retrieve_all(questions: list, index: dict, chunks: list[dict]) -> list[dict]
             })
 
         results.append({
-            "question_id": question["id"],
+            "id": question["id"],
             "question": question["question"],
             "retrieved_chunks": retrieved
         })
@@ -347,6 +337,8 @@ Instructions:
 """
 
     # Generate using local LLM
+    start_time = time.perf_counter()
+
     response = ollama.chat(
         model="qwen2.5:3b",
         messages=[
@@ -368,12 +360,23 @@ Instructions:
             "temperature": 0
         }
     )
+    elapsed = time.perf_counter() - start_time
+
+    print(f"LLM inference: {elapsed:.2f}s")
+    print(f"Prompt length: {len(prompt)} characters")
+    print(f"Generated response: {response.message.content}")
 
     # Parse JSON response
     answer: dict = json.loads(response.message.content)
 
-    # Ensure question ID is assigned by our program
+    # Ensure question ID and question text are assigned by our program
     answer["id"] = question["id"]
+    answer["question"] = question["question"]
+
+    # Enforce fallback message for unsupported answers
+    if not answer.get("supported", True):
+        answer["answer"] = "The knowledge base does not provide enough information to answer this."
+        answer["citations"] = []
 
     return answer
 
@@ -387,7 +390,7 @@ def generate_all_answers(
     for result in retrieval_results:
 
         question: dict = {
-            "id": result["question_id"],
+            "id": result["id"],
             "question": result["question"]
         }
 
@@ -401,6 +404,19 @@ def generate_all_answers(
         answers.append(answer)
 
         print(f"Generated answer for question {question['id']}")
+
+        # Log the LLM call
+        context_for_logging = "\n".join(
+            f"[CHUNK ID: {c['chunk_id']}]\n{c['text']}" for c in retrieved_chunks
+        )
+        prompt_for_logging = f"Question:\n{question['question']}\n\nRetrieved context:\n{context_for_logging}"
+        log_llm_call(
+            stage="answer_generation",
+            question_id=question["id"],
+            prompt=prompt_for_logging,
+            input_artifacts=["artifacts/retrieval_results.json"],
+            output_artifact="artifacts/answers.json"
+        )
 
     # Export answers
     output_path = Path("artifacts/answers.json")
@@ -419,7 +435,7 @@ def validate_citations(
     """Validate citations in answers against retrieved chunks"""
     # Build a lookup of retrieved chunks by question ID - fixed key name
     retrieval_lookup = {
-        result["question_id"]: result["retrieved_chunks"]
+        result["id"]: result["retrieved_chunks"]
         for result in retrieval_results
     }
     
@@ -431,7 +447,7 @@ def validate_citations(
         supported = answer["supported"]
         
         # Get the retrieved chunk IDs for this question
-        valid_chunk_ids = retrieval_lookup.get(question_id, [])
+        valid_chunk_ids = [chunk["chunk_id"] for chunk in retrieval_lookup.get(question_id, [])]
         
         # Initialize validation result
         validation = {
@@ -505,7 +521,7 @@ def export_final_answers(
     chunk_lookup = {chunk["chunk_id"]: chunk for chunk in chunks}
     
     # Build retrieval lookup for easy access
-    retrieval_lookup = {result["question_id"]: result for result in retrieval_results}
+    retrieval_lookup = {result["id"]: result for result in retrieval_results}
     
     final_answers = []
     
@@ -557,7 +573,7 @@ def validate_artifacts() -> None:
         retrieval_results = json.load(f)
     
     # Check that every question has exactly one answer
-    question_ids = {r["question_id"] for r in retrieval_results}
+    question_ids = {r["id"] for r in retrieval_results}
     answer_ids = {a["id"] for a in answers}
     
     if question_ids != answer_ids:
@@ -566,7 +582,7 @@ def validate_artifacts() -> None:
     # Check that each question has at most 3 retrieved chunks
     for result in retrieval_results:
         if len(result["retrieved_chunks"]) > 3:
-            raise ValueError(f"Question {result['question_id']} has more than 3 retrieved chunks")
+            raise ValueError(f"Question {result['id']} has more than 3 retrieved chunks")
     
     # Check that citations are valid
     all_chunk_ids = {chunk["chunk_id"] for chunk in json.load(open("artifacts/chunks.json"))}

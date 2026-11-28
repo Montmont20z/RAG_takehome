@@ -1,6 +1,6 @@
 [
   {
-    "question_id": 1,
+    "id": 1,
     "question": "What authentication methods does the API support?",
     "retrieved_chunks": [
       {
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "question_id": 2,
+    "id": 2,
     "question": "How long are webhook delivery logs retained?",
     "retrieved_chunks": [
       {
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "question_id": 3,
+    "id": 3,
     "question": "Is there a free plan for startups?",
     "retrieved_chunks": [
       {
@@ -81,7 +81,7 @@
     ]
   },
   {
-    "question_id": 4,
+    "id": 4,
     "question": "What happens if I exceed the rate limit?",
     "retrieved_chunks": [
       {
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "question_id": 5,
+    "id": 5,
     "question": "Can I delete customer data immediately on request?",
     "retrieved_chunks": [
       {
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "question_id": 6,
+    "id": 6,
     "question": "Does the platform support GraphQL subscriptions?",
     "retrieved_chunks": [
       {

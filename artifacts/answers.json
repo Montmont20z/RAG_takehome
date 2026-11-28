@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "question": "What authentication methods does the API support?",
     "answer": "OAuth 2.0",
     "supported": true,
     "citations": [
@@ -10,43 +11,41 @@
   },
   {
     "id": 2,
-    "answer": "supported=true",
-    "supported": true,
-    "citations": [
-      "doc_5_chunk_0",
-      "doc_5_chunk_10"
-    ]
+    "question": "How long are webhook delivery logs retained?",
+    "answer": "The knowledge base does not provide enough information to answer this.",
+    "supported": false,
+    "citations": []
   },
   {
     "id": 3,
-    "answer": "true",
-    "supported": true,
-    "citations": [
-      "doc_2_chunk_2",
-      "doc_2_chunk_3"
-    ]
+    "question": "Is there a free plan for startups?",
+    "answer": "The knowledge base does not provide enough information to answer this.",
+    "supported": false,
+    "citations": []
   },
   {
     "id": 4,
-    "answer": "supported",
+    "question": "What happens if I exceed the rate limit?",
+    "answer": "If you exceed the rate limit, the API rejects the request with HTTP status code and `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers.",
     "supported": true,
     "citations": [
-      "doc_4_chunk_7",
-      "doc_4_chunk_6"
+      "url_1_chunk_5 ]",
+      "chunk_id_list"
     ]
   },
   {
     "id": 5,
-    "answer": "supported=true",
+    "question": "Can I delete customer data immediately on request?",
+    "answer": "Yes, you can delete customer data immediately on request via the dashboard o",
     "supported": true,
     "citations": [
-      "doc_3_chunk_6",
-      "doc_3_chunk_9"
+      "doc_3_chunk_6"
     ]
   },
   {
     "id": 6,
-    "answer": "false",
+    "question": "Does the platform support GraphQL subscriptions?",
+    "answer": "The knowledge base does not provide enough information to answer this.",
     "supported": false,
     "citations": []
   }

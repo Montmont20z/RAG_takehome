@@ -5,6 +5,7 @@ Simple test to verify the pipeline runs with sample data.
 
 import os
 import sys
+import json
 from pathlib import Path
 
 # Add the current directory to Python path
