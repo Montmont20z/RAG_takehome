@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "answer": "OAuth 2.0",
+    "supported": true,
+    "citations": [
+      "doc_0_chunk_0",
+      "doc_1_chunk_0"
+    ]
+  },
+  {
+    "id": 2,
+    "answer": "supported=true",
+    "supported": true,
+    "citations": [
+      "doc_5_chunk_0",
+      "doc_5_chunk_10"
+    ]
+  },
+  {
+    "id": 3,
+    "answer": "true",
+    "supported": true,
+    "citations": [
+      "doc_2_chunk_2",
+      "doc_2_chunk_3"
+    ]
+  },
+  {
+    "id": 4,
+    "answer": "supported",
+    "supported": true,
+    "citations": [
+      "doc_4_chunk_7",
+      "doc_4_chunk_6"
+    ]
+  },
+  {
+    "id": 5,
+    "answer": "supported=true",
+    "supported": true,
+    "citations": [
+      "doc_3_chunk_6",
+      "doc_3_chunk_9"
+    ]
+  },
+  {
+    "id": 6,
+    "answer": "false",
+    "supported": false,
+    "citations": []
+  }
+]

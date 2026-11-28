@@ -1,0 +1,101 @@
+[
+  {
+    "question": "What authentication methods does the API support?",
+    "answer": "OAuth 2.0",
+    "supported": true,
+    "citations": [
+      "doc_0_chunk_0",
+      "doc_1_chunk_0"
+    ],
+    "retrieved_chunk_ids": [
+      "doc_0_chunk_0",
+      "doc_1_chunk_0",
+      "doc_5_chunk_6"
+    ],
+    "validation": {
+      "id": 1,
+      "passed": true,
+      "issues": []
+    }
+  },
+  {
+    "question": "How long are webhook delivery logs retained?",
+    "answer": "supported=true",
+    "supported": true,
+    "citations": [
+      "doc_5_chunk_0",
+      "doc_5_chunk_10"
+    ],
+    "retrieved_chunk_ids": [
+      "doc_3_chunk_4",
+      "doc_5_chunk_10",
+      "doc_5_chunk_0"
+    ],
+    "validation": {
+      "id": 2,
+      "passed": true,
+      "issues": []
+    }
+  },
+  {
+    "question": "Is there a free plan for startups?",
+    "answer": "true",
+    "supported": true,
+    "citations": [
+      "doc_2_chunk_2",
+      "doc_2_chunk_3"
+    ],
+    "retrieved_chunk_ids": [
+      "doc_2_chunk_2",
+      "doc_2_chunk_3",
+      "doc_2_chunk_4"
+    ],
+    "validation": {
+      "id": 3,
+      "passed": true,
+      "issues": []
+    }
+  },
+  {
+    "question": "What happens if I exceed the rate limit?",
+    "answer": "supported",
+    "supported": true,
+    "citations": [
+      "doc_4_chunk_7",
+      "doc_4_chunk_6"
+    ],
+    "retrieved_chunk_ids": [
+      "doc_4_chunk_7",
+      "doc_4_chunk_6",
+      "doc_1_chunk_5"
+    ],
+    "validation": {}
+  },
+  {
+    "question": "Can I delete customer data immediately on request?",
+    "answer": "supported=true",
+    "supported": true,
+    "citations": [
+      "doc_3_chunk_6",
+      "doc_3_chunk_9"
+    ],
+    "retrieved_chunk_ids": [
+      "doc_3_chunk_6",
+      "doc_3_chunk_5",
+      "doc_3_chunk_9"
+    ],
+    "validation": {}
+  },
+  {
+    "question": "Does the platform support GraphQL subscriptions?",
+    "answer": "false",
+    "supported": false,
+    "citations": [],
+    "retrieved_chunk_ids": [
+      "doc_5_chunk_6",
+      "doc_1_chunk_0",
+      "doc_1_chunk_3"
+    ],
+    "validation": {}
+  }
+]
