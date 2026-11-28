@@ -5,6 +5,20 @@ import json
 import re
 from collections import Counter
 
+test_chunks = [
+    {
+        "chunk_id": "chunk_001",
+        "text": "Python Python supports OOP"
+    },
+    {
+        "chunk_id": "chunk_002",
+        "text": "Java supports OOP"
+    },
+    {
+        "chunk_id": "chunk_003",
+        "text": "Python supports machine learning"
+    }
+]
 
 class ChunkEntry(TypedDict):
     chunk_id: str
@@ -82,27 +96,16 @@ def chunk_documents(documents : list[dict]) -> list[dict]:
 
 def build_index(chunks: list[dict]) -> dict:
     postings : dict[str, list[ChunkEntry]]= {}
+    chunk_lengths: dict[str, int] = {}
 
-    test_chunks = [
-        {
-            "chunk_id": "chunk_001",
-            "text": "Python Python supports OOP"
-        },
-        {
-            "chunk_id": "chunk_002",
-            "text": "Java supports OOP"
-        },
-        {
-            "chunk_id": "chunk_003",
-            "text": "Python supports machine learning"
-        }
-    ]
-
-    for chunk in test_chunks:
+    for chunk in chunks:
         # clean up the texts into token
         sentence : str = chunk["text"].lower()
         words : list[str] = re.findall(r"[a-z0-9]+", sentence)
         counts: Counter[str] = Counter(words)
+
+        # Store the number of tokens in this chunk
+        chunk_lengths[chunk["chunk_id"]] = len(words)
 
         for word, tf in counts.items():
             if word not in postings:
@@ -112,15 +115,31 @@ def build_index(chunks: list[dict]) -> dict:
                 "tf": tf
             })
 
-    print(postings)
+
+    document_frequency = {
+        term: len(entries)
+        for term, entries in postings.items()
+    }
+
+    total_chunks: int = len(chunks)
+    total_tokens: int = sum(chunk_lengths.values())
+    average_chunk_length : float = total_tokens / total_chunks if total_chunks > 0  else 0.0
+
+    out: dict = {
+        "postings": postings,
+        "total_chunks": total_chunks,
+        "document_frequency": document_frequency,
+        "chunk_lengths": chunk_lengths,
+        "average_chunk_length": average_chunk_length
+    }
+
     output_path = Path("artifacts/indices.json")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, "w", encoding="utf-8") as file:
-        json.dump(postings, file, indent=2, ensure_ascii=False)
+        json.dump(out, file, indent=2, ensure_ascii=False)
 
-
-    return postings
+    return out 
 
 def load_questions(path : str) -> list:
     with open(path, "r", encoding="utf-8") as file:
@@ -133,7 +152,7 @@ def run_pipeline() -> None:
 
     chunks = chunk_documents(documents)
 
-    index = build_index(chunks)
+    index = build_index(test_chunks) # TODO: change to chunks
 
     questions : list = load_questions("./questions.json")
 

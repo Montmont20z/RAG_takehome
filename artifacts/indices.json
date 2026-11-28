@@ -1,0 +1,71 @@
+{
+  "postings": {
+    "python": [
+      {
+        "chunk_id": "chunk_001",
+        "tf": 2
+      },
+      {
+        "chunk_id": "chunk_003",
+        "tf": 1
+      }
+    ],
+    "supports": [
+      {
+        "chunk_id": "chunk_001",
+        "tf": 1
+      },
+      {
+        "chunk_id": "chunk_002",
+        "tf": 1
+      },
+      {
+        "chunk_id": "chunk_003",
+        "tf": 1
+      }
+    ],
+    "oop": [
+      {
+        "chunk_id": "chunk_001",
+        "tf": 1
+      },
+      {
+        "chunk_id": "chunk_002",
+        "tf": 1
+      }
+    ],
+    "java": [
+      {
+        "chunk_id": "chunk_002",
+        "tf": 1
+      }
+    ],
+    "machine": [
+      {
+        "chunk_id": "chunk_003",
+        "tf": 1
+      }
+    ],
+    "learning": [
+      {
+        "chunk_id": "chunk_003",
+        "tf": 1
+      }
+    ]
+  },
+  "total_chunks": 3,
+  "document_frequency": {
+    "python": 2,
+    "supports": 3,
+    "oop": 2,
+    "java": 1,
+    "machine": 1,
+    "learning": 1
+  },
+  "chunk_lengths": {
+    "chunk_001": 4,
+    "chunk_002": 3,
+    "chunk_003": 4
+  },
+  "average_chunk_length": 3.6666666666666665
+}
