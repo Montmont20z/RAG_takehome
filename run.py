@@ -1,9 +1,11 @@
 from pathlib import Path
 from typing import TypedDict
+from typing import Final
 import constants
 import json
 import re
 from collections import Counter
+import math
 
 test_chunks = [
     {
@@ -146,20 +148,124 @@ def load_questions(path : str) -> list:
         data = json.load(file)
         return data
 
+def retrieve_all(questions: list, index: dict, chunks: list[dict]) -> list[dict]:
+    # Build chunk lookup table
+    chunk_lookup = {
+        chunk["chunk_id"]: chunk
+        for chunk in chunks
+    }
+
+    postings = index["postings"]
+    document_frequency = index["document_frequency"]
+    chunk_lengths = index["chunk_lengths"]
+
+    total_chunks: int = index["total_chunks"]
+    average_chunk_length: float = index["average_chunk_length"]
+
+    K1: Final[float] = 1.5
+    B: Final[float] = 0.75
+    TOP_K: Final[int] = 3
+
+    results: list[dict] = []
+
+    for question in questions:
+
+        query: str = question["question"].lower()
+        query_terms: list[str] = re.findall(r"[a-z0-9]+", query)
+
+        # Remove duplicate query terms
+        query_terms = sorted(set(query_terms))
+
+        scores: dict[str, float] = {}
+
+        # Calculate BM25 scores
+        for term in query_terms:
+             # Skip terms not present in the index
+            if term not in postings:
+                continue
+
+            df: int = document_frequency[term]
+
+            # IDF
+            idf: float = math.log(
+                1 + (total_chunks - df + 0.5) / (df + 0.5)
+            )
+
+            # Iterate over chunks containing this term
+            for entry in postings[term]:
+
+                chunk_id: str = entry["chunk_id"]
+                tf: int = entry["tf"]
+                dl: int = chunk_lengths[chunk_id]
+
+                # Length normalization
+                length_norm: float = (
+                    1 - B + B * dl / average_chunk_length
+                ) if average_chunk_length > 0 else 1.0
+
+                # BM25 term-frequency component
+                tf_score: float = (
+                    tf * (K1 + 1)
+                ) / (
+                    tf + K1 * length_norm
+                )
+
+                # Add term contribution to chunk score
+                scores[chunk_id] = scores.get(chunk_id, 0.0) + idf * tf_score
+
+        # Rank chunks by score
+        ranked_chunks = sorted(
+            scores.items(),
+            key=lambda item: (-item[1], item[0])
+        )
+
+        # Return top K chunks
+        retrieved: list[dict] = []
+
+        for chunk_id, score in ranked_chunks[:TOP_K]:
+            chunk = chunk_lookup[chunk_id]
+
+            retrieved.append({
+                "chunk_id": chunk_id,
+                "doc_id": chunk["doc_id"],
+                "path": chunk["path"],
+                "text": chunk["text"],
+                "score": score
+            })
+
+        results.append({
+            "question_id": question["id"],
+            "question": question["question"],
+            "retrieved_chunks": retrieved
+        })
+
+    # Export retrieval results
+    output_path = Path("artifacts/retrieval_results.json")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(results, file, indent=2, ensure_ascii=False)
+
+    return results
+
+
+    
+
 
 def run_pipeline() -> None:
     documents : list[dict]  = load_documents("./docs/*")
 
     chunks = chunk_documents(documents)
 
-    index = build_index(test_chunks) # TODO: change to chunks
+    index = build_index(chunks) # TODO: change to chunks
 
     questions : list = load_questions("./questions.json")
 
-#     retrieval_results = retrieve_all(
-#         questions,
-#         index
-#     )
+    retrieval_results = retrieve_all(
+        questions,
+        index,
+        chunks
+    )
 
 #     answers = generate_all_answers(
 #         questions,
