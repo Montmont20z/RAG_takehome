@@ -12,9 +12,16 @@ def load_documents(path: str) -> list[dict]:
         # validation 
         if file_path.is_file() and file_path.suffix.lower() in allowed_extensions:
             documents.append({
-                "source": str(file_path),
-                "content": file_path.read_text(encoding="utf-8"),
+                "doc_id": f"doc_{len(documents)}",
+                "path": str(file_path),
+                "text": file_path.read_text(encoding="utf-8"),
             })
+
+    output_path = Path("artifacts/documents.json")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(documents, file, indent=2, ensure_ascii=False)
     
     return documents
 
@@ -32,22 +39,35 @@ def chunk_documents(documents : list[dict]) -> list[dict]:
     # iterate over all item in list
     for document in documents:
         # get the content
-        content : str  = document["content"]
-        chunks : list[str] = []
+        content : str  = document["text"]
+        chunks : list[dict] = []
 
         # split into chunk
-        for start in range(0, len(content), step):
-            # print(document["source"])
+        for chunk_index, start in enumerate(range(0, len(content), step)):
             end : int = start + constants.CHUNK_SIZE_CHAR
-            chunk : str = content[start:end]
-            chunks.append(chunk)
+            chunk: dict = {}
+            text : str = content[start:end]
+            chunks.append({
+                "chunk_id": f"chunk_{chunk_index}",
+                "doc_id": document["doc_id"],
+                "text": text,
+                "start_char": start,
+                "end_char": end,
+            })
 
             # exit early so the last chunk wont overlap with second last chunk
             if end >= len(content):
                 break
 
-        out.append({"source": document["source"], "chunks": chunks})
+        out.append({"path": document["path"], "chunks": chunks})
         chunks = []
+
+    
+    output_path = Path("artifacts/chunks.json")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(documents, file, indent=2, ensure_ascii=False)
 
     return out
 
