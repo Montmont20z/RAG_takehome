@@ -1,7 +1,14 @@
-import json
 from pathlib import Path
+from typing import TypedDict
 import constants
+import json
+import re
+from collections import Counter
 
+
+class ChunkEntry(TypedDict):
+    chunk_id: str
+    tf: int
 
 def load_documents(path: str) -> list[dict]:
     folder = Path(path.rstrip("*"))
@@ -48,8 +55,9 @@ def chunk_documents(documents : list[dict]) -> list[dict]:
             chunk: dict = {}
             text : str = content[start:end]
             chunks.append({
-                "chunk_id": f"chunk_{chunk_index}",
+                "chunk_id": f"{document["doc_id"]}_chunk_{chunk_index}",
                 "doc_id": document["doc_id"],
+                "path": document["path"],
                 "text": text,
                 "start_char": start,
                 "end_char": end,
@@ -59,7 +67,7 @@ def chunk_documents(documents : list[dict]) -> list[dict]:
             if end >= len(content):
                 break
 
-        out.append({"path": document["path"], "chunks": chunks})
+        out.extend(chunks)
         chunks = []
 
     
@@ -67,9 +75,52 @@ def chunk_documents(documents : list[dict]) -> list[dict]:
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, "w", encoding="utf-8") as file:
-        json.dump(documents, file, indent=2, ensure_ascii=False)
+        json.dump(out, file, indent=2, ensure_ascii=False)
 
     return out
+
+
+def build_index(chunks: list[dict]) -> dict:
+    postings : dict[str, list[ChunkEntry]]= {}
+
+    test_chunks = [
+        {
+            "chunk_id": "chunk_001",
+            "text": "Python Python supports OOP"
+        },
+        {
+            "chunk_id": "chunk_002",
+            "text": "Java supports OOP"
+        },
+        {
+            "chunk_id": "chunk_003",
+            "text": "Python supports machine learning"
+        }
+    ]
+
+    for chunk in test_chunks:
+        # clean up the texts into token
+        sentence : str = chunk["text"].lower()
+        words : list[str] = re.findall(r"[a-z0-9]+", sentence)
+        counts: Counter[str] = Counter(words)
+
+        for word, tf in counts.items():
+            if word not in postings:
+                postings[word] = []
+            postings[word].append({
+                "chunk_id": chunk["chunk_id"], 
+                "tf": tf
+            })
+
+    print(postings)
+    output_path = Path("artifacts/indices.json")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(postings, file, indent=2, ensure_ascii=False)
+
+
+    return postings
 
 def load_questions(path : str) -> list:
     with open(path, "r", encoding="utf-8") as file:
@@ -82,7 +133,7 @@ def run_pipeline() -> None:
 
     chunks = chunk_documents(documents)
 
-#     index = build_index(chunks)
+    index = build_index(chunks)
 
     questions : list = load_questions("./questions.json")
 
@@ -113,12 +164,6 @@ def run_pipeline() -> None:
 
 def main():
     run_pipeline()
-    # questions : list = load_questions("./questions.json")
-
-    # for question in questions:
-    #     print(question["id"])
-    #     print(question["question"])
-    #     print(question)
 
     
     
