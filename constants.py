@@ -1,0 +1,2 @@
+CHUNK_SIZE_CHAR: int = 80
+CHUNK_OVERLAP_CHAR : int = 20

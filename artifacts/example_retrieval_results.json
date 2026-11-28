@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "question": "string",
+  "retrieved_chunks": [
+    {
+      "chunk_id": "string",
+      "doc_id": "string",
+      "score": 0.82,
+      "text": "string"
+    }
+  ]
+}

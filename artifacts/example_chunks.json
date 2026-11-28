@@ -1,0 +1,7 @@
+{
+  "chunk_id": "string",
+  "doc_id": "string",
+  "text": "string",
+  "start_char": 0,
+  "end_char": 200
+}
